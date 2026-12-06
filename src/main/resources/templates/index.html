@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${profile.name} + ' | ' + ${profile.role}">Ujjwal Bajpai | Java Full Stack Developer</title>
+    
+    <!-- Meta SEO -->
+    <meta name="description" th:content="${profile.bio}">
+    <meta name="author" th:content="${profile.name}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Custom Theme Stylesheet -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- Particle Background Canvas -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Ambient Glow Blobs -->
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- ========================================================
+         NAVIGATION BAR
+         ======================================================== -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="nav-brand">
+                <div class="brand-icon">UB</div>
+                <div class="brand-text">
+                    <div class="name">
+                        <span th:text="${profile.name}">Ujjwal Bajpai</span>
+                        <span class="pulse-dot"></span>
+                    </div>
+                    <div class="role" th:text="${profile.role}">Java Full Stack Developer</div>
+                </div>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#about" class="nav-link"><i class="fa-solid fa-user"></i> About</a>
+                <a href="#skills" class="nav-link"><i class="fa-solid fa-code"></i> Skills</a>
+                <a href="#projects" class="nav-link"><i class="fa-solid fa-laptop-code"></i> Projects</a>
+                <a href="#education" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Education</a>
+                <a href="#certifications" class="nav-link"><i class="fa-solid fa-award"></i> Certifications</a>
+                <a href="#contact" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a th:href="@{/resume/download}" class="btn-resume">
+                    <i class="fa-solid fa-file-arrow-down"></i> Resume
+                </a>
+                <button class="mobile-toggle" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================
+         1. HOME / HERO SECTION
+         ======================================================== -->
+    <section id="home" class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-circle-check"></i> Available for Full Stack Roles &amp; Internships
+                </div>
+                
+                <h1 class="hero-title">
+                    Hi, I'm <span class="gradient-text" th:text="${profile.name}">Ujjwal Bajpai</span>
+                </h1>
+
+                <div class="typing-container">
+                    <span class="gradient-blue">&gt;&nbsp;</span>
+                    <span id="typing-text" class="gradient-blue">Java Full Stack Developer</span>
+                    <span class="typing-cursor"></span>
+                </div>
+
+                <p class="hero-description" th:text="${profile.bio}">
+                    I engineer robust, production-ready web applications by combining enterprise Java Spring Boot backend architectures with dynamic, interactive frontend interfaces.
+                </p>
+
+                <div class="hero-meta-tags">
+                    <span class="meta-pill"><i class="fa-solid fa-university"></i> ITM Gwalior</span>
+                    <span class="meta-pill"><i class="fa-solid fa-calendar-check"></i> Class of 2028 (B.Tech CSE)</span>
+                    <span class="meta-pill"><i class="fa-brands fa-java"></i> Spring Boot + MySQL</span>
+                </div>
+
+                <div class="hero-cta">
+                    <a href="#projects" class="btn-primary">
+                        <span>Explore Projects</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="btn-secondary">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Contact Me</span>
+                    </a>
+                </div>
+
+                <div class="hero-socials">
+                    <a th:href="${profile.github}" target="_blank" class="social-link" title="GitHub Profile">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a th:href="${profile.linkedin}" target="_blank" class="social-link" title="LinkedIn Profile">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a th:href="'mailto:' + ${profile.email}" class="social-link" title="Direct Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Terminal Mockup Window -->
+            <div class="hero-visual">
+                <div class="terminal-window">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="terminal-title">
+                            <i class="fa-brands fa-java"></i> DeveloperProfile.java
+                        </div>
+                        <div class="font-mono text-dim" style="font-size: 0.7rem;">JDK 21</div>
+                    </div>
+                    <div class="terminal-body">
+                        <div><span class="keyword">package</span> com.ujjwal.portfolio;</div>
+                        <div class="comment">// Java Full Stack Developer &amp; CSE Student</div>
+                        <div><span class="keyword">public class</span> <span class="class-name">UjjwalBajpai</span> {</div>
+                        <div style="padding-left: 1.5rem;">
+                            <span class="keyword">private final</span> String status = <span class="string">"CSE @ ITM Gwalior '28"</span>;
+                        </div>
+                        <div style="padding-left: 1.5rem;">
+                            <span class="keyword">private</span> String[] stack = {<span class="string">"Java"</span>, <span class="string">"Spring Boot"</span>, <span class="string">"MySQL"</span>, <span class="string">"Thymeleaf"</span>};
+                        </div>
+                        <div style="padding-left: 1.5rem;">
+                            <span class="keyword">public void</span> <span class="method">buildEnterpriseSystems</span>() {
+                        </div>
+                        <div style="padding-left: 3rem;">
+                            System.out.println(<span class="string">"Architecting resilient full-stack systems..."</span>);
+                        </div>
+                        <div style="padding-left: 1.5rem;">}</div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         2. ABOUT ME SECTION
+         ======================================================== -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-user-astronaut"></i> Biography</div>
+                <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+                <p class="section-subtitle">Dedicated computer science student driven by software craftsmanship and distributed architecture.</p>
+            </div>
+
+            <div class="about-grid">
+                <!-- Avatar Hologram Card -->
+                <div class="about-avatar-card">
+                    <div class="avatar-wrapper">
+                        <div class="avatar-inner">👨‍💻</div>
+                    </div>
+                    <h3 th:text="${profile.name}" style="margin-bottom: 0.3rem;">Ujjwal Bajpai</h3>
+                    <div class="font-mono gradient-blue" style="font-size: 0.85rem;" th:text="${profile.role}">Java Full Stack Developer</div>
+                    
+                    <div class="about-details-list">
+                        <div class="detail-item">
+                            <span class="label"><i class="fa-solid fa-graduation-cap"></i> College:</span>
+                            <span class="value">ITM Gwalior</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label"><i class="fa-solid fa-calendar-days"></i> Expected Grad:</span>
+                            <span class="value" th:text="${profile.graduationYear}">2028</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label"><i class="fa-solid fa-location-dot"></i> Location:</span>
+                            <span class="value">Gwalior, India</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Story & Stats -->
+                <div class="about-text-content">
+                    <h3 style="font-size: 1.6rem;">Engineering Scalable Systems with <span class="gradient-purple">Purpose</span></h3>
+                    <p style="color: var(--text-muted); line-height: 1.7;" th:text="${profile.aboutMe}">
+                        I am a Computer Science Engineering student at ITM Gwalior with a dedicated focus on Java enterprise systems, relational database modeling in MySQL, and modern web application development.
+                    </p>
+                    <p style="color: var(--text-muted); line-height: 1.7;">
+                        My development philosophy centers around modular design patterns, strict validation, clean separation of concerns across Controller-Service-Repository tiers, and writing high-efficiency SQL queries.
+                    </p>
+
+                    <!-- Statistics Matrix -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Full Stack Projects</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">350+</div>
+                            <div class="stat-label">DSA Problems Solved</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">2028</div>
+                            <div class="stat-label">Expected Graduation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         3. SKILLS & TECHNOLOGIES SECTION
+         ======================================================== -->
+    <section id="skills" class="section" style="background: rgba(12, 16, 28, 0.4);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-layer-group"></i> Technical Arsenal</div>
+                <h2 class="section-title">Skills &amp; <span class="gradient-text">Technologies</span></h2>
+                <p class="section-subtitle">Proficiencies acquired through hands-on full-stack development, course curriculum, and algorithmic problem-solving.</p>
+            </div>
+
+            <div class="skills-categories-grid">
+                <!-- Dynamically Rendered Categories -->
+                <div class="skill-category-card" th:each="categoryEntry : ${skillsMap}">
+                    <h3 class="category-title">
+                        <i class="fa-solid fa-cube"></i>
+                        <span th:text="${categoryEntry.key}">Category Name</span>
+                    </h3>
+
+                    <div class="skill-list">
+                        <div class="skill-item" th:each="skill : ${categoryEntry.value}">
+                            <div class="skill-info">
+                                <span class="skill-name">
+                                    <i th:class="${skill.iconClass}"></i>
+                                    <span th:text="${skill.name}">Skill Name</span>
+                                </span>
+                                <span class="font-mono text-dim" style="font-size: 0.8rem;" th:text="${skill.proficiency} + '%'">90%</span>
+                            </div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" th:style="'width: ' + ${skill.proficiency} + '%;'"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         4. PROJECTS SECTION
+         ======================================================== -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-code-commit"></i> Portfolio Work</div>
+                <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+                <p class="section-subtitle">End-to-end full stack web platforms engineered with Java Spring Boot, MySQL, and dynamic Thymeleaf views.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Projects Loop -->
+                <div class="project-card" th:each="project : ${projects}">
+                    <div class="project-image-wrapper">
+                        <img th:src="${project.imageUrl}" th:alt="${project.title}" class="project-image" loading="lazy">
+                        <div class="project-badge" th:text="${project.category}">Category</div>
+                    </div>
+
+                    <div class="project-content">
+                        <div>
+                            <h3 class="project-title" th:text="${project.title}">Project Title</h3>
+                            <p class="project-desc" th:text="${project.description}">Project description goes here.</p>
+                            
+                            <div class="project-tags">
+                                <span class="project-tag" th:each="tag : ${project.techStack}" th:text="'#' + ${tag}">#Spring Boot</span>
+                            </div>
+                        </div>
+
+                        <div class="project-actions">
+                            <a th:href="${project.liveDemoUrl}" target="_blank" class="btn-project live">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                            </a>
+                            <a th:href="${project.githubUrl}" target="_blank" class="btn-project github">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         5. EDUCATION SECTION
+         ======================================================== -->
+    <section id="education" class="section" style="background: rgba(12, 16, 28, 0.4);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-graduation-cap"></i> Academic Journey</div>
+                <h2 class="section-title">Education <span class="gradient-text">&amp; Background</span></h2>
+                <p class="section-subtitle">Strong educational foundation in computer science and software engineering principles.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item" th:each="edu : ${educationList}">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title" th:text="${edu.degree}">Degree Title</h3>
+                            <span class="timeline-date" th:text="${edu.duration}">2024 - 2028</span>
+                        </div>
+                        <div class="timeline-subtitle" th:text="${edu.institution}">Institution</div>
+                        <p class="timeline-body" th:text="${edu.description}">Educational description...</p>
+                        
+                        <ul class="timeline-highlights">
+                            <li th:each="highlight : ${edu.highlights}" th:text="${highlight}">Coursework highlights</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         6. ACHIEVEMENTS & CERTIFICATIONS SECTION
+         ======================================================== -->
+    <section id="certifications" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-award"></i> Credentials</div>
+                <h2 class="section-title">Achievements &amp; <span class="gradient-text">Certifications</span></h2>
+                <p class="section-subtitle">Verified technical milestones validating problem-solving ability and enterprise stack proficiency.</p>
+            </div>
+
+            <div class="certifications-grid">
+                <div class="cert-card" th:each="cert : ${certifications}">
+                    <div>
+                        <div class="cert-header">
+                            <div class="cert-icon">
+                                <i class="fa-solid fa-medal"></i>
+                            </div>
+                            <div>
+                                <h4 class="cert-title" th:text="${cert.title}">Certification Title</h4>
+                                <div class="cert-issuer" th:text="${cert.issuer}">Issuing Organization</div>
+                            </div>
+                        </div>
+
+                        <div class="project-tags" style="margin-top: 0.8rem;">
+                            <span class="project-tag" th:each="skill : ${cert.skills}" th:text="${skill}">Java</span>
+                        </div>
+                    </div>
+
+                    <div class="cert-footer">
+                        <span class="cert-id" th:text="${cert.credentialId}">ID: 12345</span>
+                        <a th:href="${cert.verificationUrl}" target="_blank" class="cert-link">
+                            <span>Verify</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         7. CONTACT ME SECTION
+         ======================================================== -->
+    <section id="contact" class="section" style="background: rgba(12, 16, 28, 0.4);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-envelope-open-text"></i> Get In Touch</div>
+                <h2 class="section-title">Contact <span class="gradient-text">Me</span></h2>
+                <p class="section-subtitle">Interested in hiring me for an internship or full stack role? Feel free to reach out.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Direct Cards -->
+                <div class="contact-info-panel">
+                    <div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 0.6rem;">Let's Connect</h3>
+                        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">
+                            I am actively seeking software engineering internships and junior developer opportunities. Messages submitted here are saved directly to my MySQL database.
+                        </p>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-method-text">
+                            <div class="label">Direct Email</div>
+                            <div class="value" th:text="${profile.email}">ujjwalbajpai916@gmail.com</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="contact-method-text">
+                            <div class="label">Location</div>
+                            <div class="value" th:text="${profile.location}">Gwalior, Madhya Pradesh, India</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="contact-method-text">
+                            <div class="label">College</div>
+                            <div class="value">ITM Gwalior (CSE '28)</div>
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border-glass); padding-top: 1.5rem;">
+                        <div class="label" style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-family: 'JetBrains Mono'; margin-bottom: 0.8rem;">
+                            Profiles
+                        </div>
+                        <div style="display: flex; gap: 0.8rem;">
+                            <a th:href="${profile.github}" target="_blank" class="social-link"><i class="fa-brands fa-github"></i></a>
+                            <a th:href="${profile.linkedin}" target="_blank" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Panel (Supports both AJAX and Server-Side Post) -->
+                <div class="contact-form-panel">
+                    
+                    <!-- Alert Banners for Server-Side POST feedback -->
+                    <div id="contactAlertContainer">
+                        <div th:if="${successMessage}" class="alert-box alert-success">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span th:text="${successMessage}">Success message</span>
+                        </div>
+                        <div th:if="${errorMessage}" class="alert-box alert-danger">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span th:text="${errorMessage}">Error message</span>
+                        </div>
+                    </div>
+
+                    <form id="portfolioContactForm" th:action="@{/contact}" th:object="${contactForm}" method="post">
+                        
+                        <div class="form-group">
+                            <label for="formName" class="form-label">
+                                Your Full Name <span class="required">*</span>
+                            </label>
+                            <input type="text" id="formName" th:field="*{name}" class="form-control" placeholder="e.g. John Doe" required>
+                            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="form-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formEmail" class="form-label">
+                                Email Address <span class="required">*</span>
+                            </label>
+                            <input type="email" id="formEmail" th:field="*{email}" class="form-control" placeholder="e.g. john@example.com" required>
+                            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="form-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formSubject" class="form-label">
+                                Subject <span class="required">*</span>
+                            </label>
+                            <input type="text" id="formSubject" th:field="*{subject}" class="form-control" placeholder="e.g. Full Stack Developer Opportunity" required>
+                            <div th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}" class="form-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formMessage" class="form-label">
+                                Message Content <span class="required">*</span>
+                            </label>
+                            <textarea id="formMessage" th:field="*{message}" class="form-control" rows="5" placeholder="Hi Ujjwal, we reviewed your projects and would love to connect..." required></textarea>
+                            <div th:if="${#fields.hasErrors('message')}" th:errors="*{message}" class="form-error"></div>
+                        </div>
+
+                        <button type="submit" id="contactSubmitBtn" class="btn-primary" style="width: 100%; justify-content: center; padding: 1rem;">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Send Message to MySQL Database</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         FOOTER
+         ======================================================== -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-copy">
+                &copy; <span th:text="${#temporals.format(#temporals.createNow(), 'yyyy')}">2026</span> 
+                <strong th:text="${profile.name}">Ujjwal Bajpai</strong>. All rights reserved.
+            </div>
+
+            <div class="footer-stack-badge">
+                <i class="fa-brands fa-java"></i>
+                <span>Powered by Java Spring Boot &amp; MySQL</span>
+            </div>
+
+            <a href="#home" class="social-link" style="width: 36px; height: 36px; font-size: 0.9rem;" title="Back to top">
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Client Scripts -->
+    <script th:src="@{/js/particles.js}"></script>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>
